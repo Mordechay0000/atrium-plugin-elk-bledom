@@ -1,0 +1,65 @@
+{
+  "id": "elk_bledom",
+  "name": {"he": "רצועות לד בבלוטות׳ (ELK-BLEDOM / MELK)", "en": "Bluetooth LED strips (ELK-BLEDOM / MELK)"},
+  "version": "1.0.0",
+  "runtime": "python",
+  "entry": "main.py",
+  "icon": "bulb",
+  "author": "Atrium",
+  "description": {
+    "he": "רצועות ונורות לד זולות שנשלטות באפליקציות כמו duoCo Strip, Lotus Lantern או Happy Lighting, כתאורה רגילה בבית: הדלקה, בהירות, צבע, גוון לבן, 22 אפקטים ומהירותם. תזמונים, סצנות, תוכנית שבת והרשאות — כמו לכל מנורה.",
+    "en": "Cheap LED strips and bulbs driven by apps such as duoCo Strip, Lotus Lantern or Happy Lighting, as ordinary lights in the house: power, brightness, colour, white tone, 22 effects and their speed. Schedules, scenes, Shabbat plans and permissions — as for any lamp."
+  },
+  "permissions": [
+    {
+      "scope": "devices:read",
+      "reason": {"he": "כדי להציג בכרטיס את הרצועות שהצופה רשאי לראות", "en": "To show on its card the strips the viewer may see"}
+    },
+    {
+      "scope": "manage_devices",
+      "reason": {"he": "כדי שמי שמוסיף רצועה יוכל להוסיף אותה לבית — רק אם מותר לו להוסיף מכשירים", "en": "So whoever adds a strip can add it to the house — only if they may add devices"}
+    }
+  ],
+  "devices": {
+    "classes": ["light"],
+    "reason": {"he": "כל רצועה היא מכשיר תאורה בבית, בבעלות מי שהוסיף אותה", "en": "Each strip is a light in the house, owned by whoever added it"}
+  },
+  "bluetooth": {
+    "names": ["ELK-", "MELK", "LEDBLE"],
+    "services": ["fff0"],
+    "reason": {"he": "הבית מדבר עם הרצועות בבלוטות׳ בשבילה — רק עם מכשירים בשמות האלה, ורק כשהם שלה", "en": "The house speaks Bluetooth to the strips for it — only with devices of these names, and only its own"}
+  },
+  "discovery": [
+    {"field": "name", "contains": "elk-ble", "label": {"he": "רצועת לד ELK-BLEDOM", "en": "ELK-BLEDOM LED strip"}, "confidence": 0.9},
+    {"field": "name", "contains": "melk", "label": {"he": "רצועת לד MELK", "en": "MELK LED strip"}, "confidence": 0.9},
+    {"field": "name", "contains": "ledble", "label": {"he": "רצועת לד LEDBLE", "en": "LEDBLE LED strip"}, "confidence": 0.8}
+  ],
+  "cards": [
+    {
+      "key": "strips",
+      "label": {"he": "רצועות לד", "en": "LED strips"},
+      "description": {"he": "הרצועות שבבית, וחיפוש והוספה של רצועה חדשה.", "en": "The strips in the house, and finding and adding a new one."}
+    }
+  ],
+  "actions": [
+    {"key": "strips", "label": {"he": "הרצועות", "en": "The strips"}},
+    {"key": "scan", "label": {"he": "חיפוש רצועות", "en": "Find strips"}},
+    {"key": "identify", "label": {"he": "הבהוב לזיהוי", "en": "Blink to identify"}},
+    {"key": "add", "label": {"he": "הוספת רצועה", "en": "Add a strip"}}
+  ],
+  "config": [
+    {
+      "key": "keep_seconds",
+      "type": "number",
+      "label": {"he": "כמה זמן להחזיק חיבור פתוח", "en": "How long to keep a connection open"},
+      "help": {
+        "he": "אחרי הפקודה האחרונה, בשניות. חיבור פתוח עונה מהר יותר למחוון; חיבור סגור מאפשר לטלפון להתחבר לרצועה.",
+        "en": "After the last command, in seconds. An open connection answers a slider faster; a closed one lets a phone connect to the strip."
+      },
+      "default": 30,
+      "min": 5,
+      "max": 120,
+      "step": 5
+    }
+  ]
+}
