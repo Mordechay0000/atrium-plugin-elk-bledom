@@ -47,6 +47,9 @@
     {"key": "identify", "label": {"he": "הבהוב לזיהוי", "en": "Blink to identify"}},
     {"key": "add", "label": {"he": "הוספת רצועה", "en": "Add a strip"}}
   ],
+  {
+  "dependencies": ["httpx>=0.27"]
+},
   "config": [
     {
       "key": "keep_seconds",
