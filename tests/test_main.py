@@ -66,7 +66,7 @@ def test_a_command_writes_with_its_ticket_and_greets_a_melk():
     assert [w["data"] for w in ctx.writes] == ["7e0404f00001ff00ef", "7e00038a03000000ef", "7e00021e000000" + "00ef"]
     assert all(w["ticket"] == "T1" and w["address"] == ADDRESS for w in ctx.writes)
     assert ctx.writes[0]["on_connect"] == ["7e0783", "7e0404"]
-    assert result == {"state": {"state": True, "effect": "fade_all", "effect_speed": 30}}
+    assert result == {"state": {"state": True, "effect": "fade_all", "effect_speed": 30}, "available": True}
 
 
 def test_the_strips_own_wiring_is_used_for_colour():
@@ -100,3 +100,10 @@ def test_the_card_lists_only_strips_the_viewer_may_see(monkeypatch):
     out = run(main.app.strips_card(ctx, {}))
     rows = [b for b in out["blocks"] if b["type"] == "row"]
     assert [r["title"] for r in rows] == ["סלון"] and rows[0]["subtitle"] == "דולקת"
+
+
+def test_a_strip_that_dropped_off_points_to_reconnecting():
+    seen = [{"id": "dev_1", "name": "סלון", "available": False, "primary": {"state": {"value": True}}}]
+    out = run(main.app.strips_card(FakeContext(devices=seen), {}))
+    row = next(b for b in out["blocks"] if b["type"] == "row")
+    assert row["subtitle"].startswith("לא זמינה") and "חיבור מחדש" in row["subtitle"]
