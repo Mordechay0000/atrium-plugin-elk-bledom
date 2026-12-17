@@ -1,7 +1,7 @@
 {
   "id": "elk_bledom",
   "name": {"he": "רצועות לד בבלוטות׳ (ELK-BLEDOM / MELK)", "en": "Bluetooth LED strips (ELK-BLEDOM / MELK)"},
-  "version": "1.1.0",
+  "version": "1.2.0",
   "runtime": "python",
   "entry": "main.py",
   "icon": "bulb",

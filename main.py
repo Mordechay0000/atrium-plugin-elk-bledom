@@ -110,8 +110,9 @@ class ElkStrips(Integration):
             await ctx.ble_write(
                 cmd.address, char, frame, ticket=cmd.ticket, keep_seconds=self.keep_seconds, on_connect=list(model.greeting)
             )
-        # The strip says nothing back: what was sent is what it does.
-        return {"state": now}
+        # The strip says nothing back: what was sent is what it does. And every write went through,
+        # so it is there — a strip the house had marked unavailable is marked available again.
+        return {"state": now, "available": True}
 
     async def handle_removed(self, ctx: Context, native_id: str) -> None:
         return None
@@ -136,7 +137,12 @@ class ElkStrips(Integration):
             blocks.append({"type": "text", "text": "עוד לא נוספו רצועות. לחצו ״חיפוש רצועות״ כשהרצועה מחוברת לחשמל וקרובה לבית."})
         for d in strips:
             on = bool(((d.get("primary") or {}).get("state") or {}).get("value"))
-            blocks.append({"type": "row", "title": d.get("name", ""), "subtitle": ("דולקת" if on else "כבויה") if d.get("available", True) else "לא זמינה"})
+            if d.get("available", True):
+                subtitle = "דולקת" if on else "כבויה"
+            else:
+                # The strip says nothing when it comes back, so the house cannot notice by itself.
+                subtitle = "לא זמינה · כשהיא מחוברת לחשמל, לחצו ״ניסיון חיבור מחדש״ בדף המכשיר"
+            blocks.append({"type": "row", "title": d.get("name", ""), "subtitle": subtitle})
         blocks.append({"type": "buttons", "items": [_button("חיפוש רצועות", "scan", icon="search", kind="primary")]})
         return {"blocks": blocks}
 
